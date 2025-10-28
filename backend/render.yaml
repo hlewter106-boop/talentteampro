@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: talentteam-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: FRONTEND_URL
+        fromGroup: frontend-url
+      - key: ENCRYPTION_KEY
+        generateValue: true
+        length: 32
+      - key: NEWS_API_KEY
+        fromGroup: news-api
+      - key: ADMIN_USERS
+        fromGroup: admin-users

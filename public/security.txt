@@ -1,0 +1,26 @@
+# Security Policy for TalentTeam
+
+Contact: security@talentteam.com
+Expires: 2025-12-31T23:59:59.000Z
+Encryption: https://keys.openpgp.org/search?q=security@talentteam.com
+Preferred-Languages: en
+Canonical: https://your-domain.com/.well-known/security.txt
+
+# Vulnerability Disclosure Policy
+# We take security seriously. If you discover a security vulnerability,
+# please report it to us privately at security@talentteam.com
+
+# Bug Bounty Program
+# We offer rewards for valid security vulnerabilities.
+# Please see our bug bounty policy at https://your-domain.com/security
+
+# Scope
+# This policy applies to:
+# - Main application (your-domain.com)
+# - API endpoints (api.your-domain.com)
+# - Admin interfaces
+
+# Out of Scope
+# - Third-party services and integrations
+# - Social engineering attacks
+# - Physical security issues

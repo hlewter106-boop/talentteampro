@@ -1,0 +1,230 @@
+/* Styles for TalentTeam import elements injected into Breakdown Express pages */
+
+#talentteam-import-btn {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  z-index: 999999 !important;
+}
+
+#talentteam-import-btn * {
+  box-sizing: border-box !important;
+}
+
+.talentteam-import-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+  padding: 12px 16px !important;
+  border-radius: 25px !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  transition: all 0.3s ease !important;
+  backdrop-filter: blur(10px) !important;
+  border: none !important;
+  text-decoration: none !important;
+  user-select: none !important;
+}
+
+.talentteam-import-button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3) !important;
+}
+
+.talentteam-import-button:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important;
+}
+
+/* Spinner animation for loading state */
+.talentteam-spinner {
+  width: 16px !important;
+  height: 16px !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  border-top: 2px solid white !important;
+  border-radius: 50% !important;
+  animation: talentteam-spin 1s linear infinite !important;
+}
+
+@keyframes talentteam-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Success animation */
+@keyframes talentteam-success {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.talentteam-success {
+  animation: talentteam-success 0.3s ease-in-out !important;
+}
+
+/* Notification styles */
+.talentteam-notification {
+  position: fixed !important;
+  top: 80px !important;
+  right: 20px !important;
+  z-index: 999998 !important;
+  max-width: 350px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2) !important;
+  backdrop-filter: blur(10px) !important;
+  animation: talentteam-slide-in 0.3s ease-out !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.talentteam-notification-info {
+  background: rgba(59, 130, 246, 0.9) !important;
+  color: white !important;
+}
+
+.talentteam-notification-success {
+  background: rgba(34, 197, 94, 0.9) !important;
+  color: white !important;
+}
+
+.talentteam-notification-error {
+  background: rgba(239, 68, 68, 0.9) !important;
+  color: white !important;
+}
+
+.talentteam-notification-content {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.talentteam-notification-close {
+  background: none !important;
+  border: none !important;
+  color: inherit !important;
+  font-size: 18px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  margin-left: 12px !important;
+  opacity: 0.8 !important;
+  transition: opacity 0.2s !important;
+}
+
+.talentteam-notification-close:hover {
+  opacity: 1 !important;
+}
+
+@keyframes talentteam-slide-in {
+  from {
+    transform: translateX(100%) !important;
+    opacity: 0 !important;
+  }
+  to {
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Highlight detected breakdown elements */
+.talentteam-detected {
+  outline: 2px solid #4f46e5 !important;
+  outline-offset: 2px !important;
+  border-radius: 4px !important;
+  animation: talentteam-pulse 2s infinite !important;
+}
+
+@keyframes talentteam-pulse {
+  0% { outline-color: #4f46e5; }
+  50% { outline-color: #7c3aed; }
+  100% { outline-color: #4f46e5; }
+}
+
+/* Tooltip for detected elements */
+.talentteam-tooltip {
+  position: absolute !important;
+  background: #1f2937 !important;
+  color: white !important;
+  padding: 8px 12px !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  z-index: 999999 !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  transition: opacity 0.2s ease !important;
+  white-space: nowrap !important;
+}
+
+.talentteam-tooltip.show {
+  opacity: 1 !important;
+}
+
+.talentteam-tooltip::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 100% !important;
+  left: 50% !important;
+  margin-left: -5px !important;
+  border-width: 5px !important;
+  border-style: solid !important;
+  border-color: #1f2937 transparent transparent transparent !important;
+}
+
+/* Override any conflicting styles from the host page */
+#talentteam-import-btn,
+#talentteam-import-btn *,
+.talentteam-notification,
+.talentteam-notification * {
+  all: unset !important;
+}
+
+/* Re-apply our specific styles */
+#talentteam-import-btn {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  z-index: 999999 !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.talentteam-notification {
+  position: fixed !important;
+  top: 80px !important;
+  right: 20px !important;
+  z-index: 999998 !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Ensure button stays visible on all backgrounds */
+.talentteam-import-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: 2px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  #talentteam-import-btn {
+    top: 10px !important;
+    right: 10px !important;
+  }
+  
+  .talentteam-import-button {
+    padding: 10px 14px !important;
+    font-size: 13px !important;
+  }
+  
+  .talentteam-notification {
+    top: 60px !important;
+    right: 10px !important;
+    left: 10px !important;
+    max-width: none !important;
+  }
+}
